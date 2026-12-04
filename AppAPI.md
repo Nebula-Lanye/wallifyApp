@@ -9,7 +9,7 @@
 
 | 项目 | 值 |
 |---|---|
-| Base URL | `https://lkr2312.dpdns.org/appapi/index.php` |
+| Base URL | `https://wallify.lkr2312.top/appapi/index.php` |
 | 协议 | HTTPS / HTTP 均可用 |
 | 数据格式 | JSON（UTF-8） |
 | 请求方式 | GET / POST（POST 支持 `application/x-www-form-urlencoded` 与 `application/json`） |
@@ -164,7 +164,7 @@ App 版本检测。服务端扫描 `Download/app/wallify-*.apk`，取版本号�
   "latest_version": "1.7.305",
   "file_name": "wallify-1.7.305.apk",
   "file_size": 50779558,
-  "download_url": "http://lkr2312.dpdns.org/Download/app/wallify-1.7.305.apk",
+  "download_url": "https://wallify.lkr2312.top/Download/app/wallify-1.7.305.apk",
   "update_time": "2026-08-27 13:35:38"
 }
 ```
@@ -348,7 +348,7 @@ wallpaper_id=35&content=太好看了
 **服务端已返回完整 URL**（`file_path` / `thumbnail_path` / `avatar` 均为绝对地址），App 端直接展示即可，无需拼接：
 
 ```json
-"file_path": "https://lkr2312.dpdns.org/uploads/wallpapers/wp_xxx.webp"
+"file_path": "https://wallify.lkr2312.top/uploads/wallpapers/wp_xxx.webp"
 ```
 
 域名随请求协议与 Host 动态生成（Cloudflare 橙云下固定为 HTTPS）。
@@ -359,18 +359,18 @@ wallpaper_id=35&content=太好看了
 
 ```bash
 # 首页
-curl 'https://lkr2312.dpdns.org/appapi/index.php?action=home'
+curl 'https://wallify.lkr2312.top/appapi/index.php?action=home'
 
 # 登录
-curl -X POST 'https://lkr2312.dpdns.org/appapi/index.php?action=login' \
+curl -X POST 'https://wallify.lkr2312.top/appapi/index.php?action=login' \
   -d 'username=wallify_user&password=123456'
 
 # 点赞
-curl -X POST 'https://lkr2312.dpdns.org/appapi/index.php?action=like' \
+curl -X POST 'https://wallify.lkr2312.top/appapi/index.php?action=like' \
   -d 'token=xxxx&wallpaper_id=35'
 
 # 发表评论（JSON）
-curl -X POST 'https://lkr2312.dpdns.org/appapi/index.php?action=comment' \
+curl -X POST 'https://wallify.lkr2312.top/appapi/index.php?action=comment' \
   -H 'Content-Type: application/json' \
   -d '{"token":"xxxx","wallpaper_id":35,"content":"太好看了"}'
 ```
