@@ -8,12 +8,12 @@ describe("Wallify wallpaper data", () => {
   });
 
   it("resolves a wallpaper and routes image loading through the native proxy", () => {
-    const wallpaper = getWallpaper("34");
+    const wallpaper = getWallpaper("28");
 
-    expect(wallpaper?.title).toBe("遐蝶：雨夜霓虹");
-    expect(wallpaper?.sourceUrl).toBe(`${siteUrl}/pages/wallpaper.php?id=34`);
+    expect(wallpaper?.title).toBe("原神7.0版本前瞻特别节目封面");
+    expect(wallpaper?.sourceUrl).toBe(`${siteUrl}/pages/wallpaper.php?id=28`);
     expect(wallpaper?.imageUrl).toContain("/api/wallify/image?path=");
-    expect(wallpaper?.fullImageUrl).toContain("wp_6a886be625b882.64680580.jpg");
+    expect(wallpaper?.fullImageUrl).toContain("wp_6a70aa0d17bb43.83235140.jpg");
   });
 
   it("maps every wallpaper to a known category", () => {

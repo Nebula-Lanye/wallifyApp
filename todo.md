@@ -127,3 +127,8 @@
 - [x] 在设置页增加官网信息入口并支持复制 QQ 群号
 - [x] 将版本递增至 v1.7.555，Android versionCode 6、iOS buildNumber 555
 - [ ] 待用户确认后手动触发 GitHub Actions Android APK 构建
+
+
+- [x] 移除服务端已删除的四条旧壁纸静态兜底数据
+- [x] 在开屏阶段预加载品牌 Logo，并在首页预加载最新壁纸缩略图
+- [x] 将版本递增至 v1.7.655，Android versionCode 7、iOS buildNumber 655

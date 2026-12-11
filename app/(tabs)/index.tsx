@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from "react-native";
 
 import { IconSymbol } from "@/components/ui/icon-symbol";
@@ -17,6 +17,11 @@ export default function DiscoverScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const liveWallpapers = latest.data?.map(toWallpaper) ?? [];
   const items = liveWallpapers.length ? liveWallpapers : wallpapers;
+
+  useEffect(() => {
+    if (!liveWallpapers.length) return;
+    void Image.prefetch(liveWallpapers.slice(0, 4).map((wallpaper) => wallpaper.imageUrl));
+  }, [liveWallpapers]);
   const refreshLatest = useCallback(async () => {
     setRefreshing(true);
     try {

@@ -32,43 +32,6 @@ export const categories: GameCategory[] = [
 
 export const wallpapers: Wallpaper[] = [
   {
-    id: "34",
-    title: "遐蝶：雨夜霓虹",
-    category: "starrail",
-    imageUrl: wallifyImageUrl("/uploads/wallpapers/thumbs/wp_6a886be625b882.64680580.jpg"),
-    fullImageUrl: wallifyImageUrl("/uploads/wallpapers/wp_6a886be625b882.64680580.jpg"),
-    sourceUrl: `${siteUrl}/pages/wallpaper.php?id=34`,
-    author: "admin",
-    featured: true,
-  },
-  {
-    id: "33",
-    title: "芙宁娜",
-    category: "genshin",
-    imageUrl: wallifyImageUrl("/uploads/wallpapers/thumbs/wp_6a843d296d0651.72833260.jpg"),
-    fullImageUrl: wallifyImageUrl("/uploads/wallpapers/wp_6a843d296d0651.72833260.jpg"),
-    sourceUrl: `${siteUrl}/pages/wallpaper.php?id=33`,
-    author: "admin",
-  },
-  {
-    id: "32",
-    title: "哥伦比娅",
-    category: "genshin",
-    imageUrl: wallifyImageUrl("/uploads/wallpapers/thumbs/wp_6a82e31f0faa67.50498496.jpg"),
-    fullImageUrl: wallifyImageUrl("/uploads/wallpapers/wp_6a82e31f0faa67.50498496.jpg"),
-    sourceUrl: `${siteUrl}/pages/wallpaper.php?id=32`,
-    author: "admin",
-  },
-  {
-    id: "29",
-    title: "遐蝶",
-    category: "starrail",
-    imageUrl: wallifyImageUrl("/uploads/wallpapers/thumbs/wp_6a76acd7d085b3.60065831.webp"),
-    fullImageUrl: wallifyImageUrl("/uploads/wallpapers/wp_6a76acd7d085b3.60065831.webp"),
-    sourceUrl: `${siteUrl}/pages/wallpaper.php?id=29`,
-    author: "admin",
-  },
-  {
     id: "28",
     title: "原神7.0版本前瞻特别节目封面",
     category: "genshin",

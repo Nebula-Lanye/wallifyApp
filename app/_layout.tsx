@@ -1,6 +1,7 @@
 import "@/global.css";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Image, StyleSheet, View } from "react-native";
+import { Image as ExpoImage } from "expo-image";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
@@ -28,6 +29,8 @@ SplashScreen.setOptions({
 });
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
+const LAUNCH_LOGO_URL = "https://wallify.lkr2312.top/assets/images/logo-nav.png?v=2";
+
 const DEFAULT_WEB_INSETS: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
 const DEFAULT_WEB_FRAME: Rect = { x: 0, y: 0, width: 0, height: 0 };
 
@@ -47,8 +50,11 @@ export default function RootLayout() {
   const handleRootLayout = useCallback(() => {
     if (nativeSplashHidden.current) return;
     nativeSplashHidden.current = true;
-    // Keep the native splash over the first committed frame so there is no blank flash.
-    setTimeout(() => void SplashScreen.hideAsync(), 140);
+    // Warm the remote brand image while the native splash is still visible.
+    void Promise.race([ExpoImage.prefetch(LAUNCH_LOGO_URL), new Promise((resolve) => setTimeout(resolve, 900))]).finally(() => {
+      // Keep the native splash over the first committed frame so there is no blank flash.
+      setTimeout(() => void SplashScreen.hideAsync(), 140);
+    });
   }, []);
 
   // Initialize Manus runtime for cookie injection from parent container
