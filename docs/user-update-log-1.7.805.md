@@ -1,4 +1,4 @@
-# Wallify v1.7.755 更新说明
+# Wallify v1.7.805 更新说明
 
 本次更新让 App 的视觉风格与 Wallify 官网保持一致。打开应用后，首页、分类、搜索、收藏、设置和详情页面会使用新的深海军蓝、水色、橙色和奶白配色。
 
@@ -28,6 +28,6 @@
 
 | 项目 | 版本 |
 |---|---:|
-| App 版本 | `1.7.755` |
-| Android versionCode | `8` |
-| iOS buildNumber | `755` |
+| App 版本 | `1.7.805` |
+| Android versionCode | `9` |
+| iOS buildNumber | `805` |
