@@ -10,8 +10,16 @@ export type WallifyProfile = {
   avatarUrl: string;
   profileUrl: string;
   signature: string | null;
+  level: number | null;
+  levelTitle: string | null;
+  experience: number | null;
+  experienceToNext: number | null;
   uploadCount: number | null;
   followingCount: number | null;
+  followerCount: number | null;
+  likeCount: number | null;
+  gender: string | null;
+  joinedAt: string | null;
 };
 
 function decodeHtml(value: string) {
@@ -34,12 +42,22 @@ function extractStatistic(html: string, label: string) {
   return match?.[1] ? Number(match[1]) : null;
 }
 
+function extractProfileStatistic(html: string, label: string) {
+  const match = html.match(new RegExp(`<strong[^>]*>\\s*(\\d+)\\s*</strong>\\s*${escapeRegExp(label)}`, "i"));
+  return match?.[1] ? Number(match[1]) : extractStatistic(html, label);
+}
+
 function extractSignature(html: string) {
   const classMatch = html.match(/class=["'][^"']*(?:profile-bio|profile-signature|user-bio|user-signature)[^"']*["'][^>]*>([\s\S]*?)<\//i);
   const fallbackMatch = html.match(/<h1[^>]*>[\s\S]*?<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/i);
   const raw = classMatch?.[1] ?? fallbackMatch?.[1] ?? "";
   const signature = decodeHtml(raw.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "));
   return signature || null;
+}
+
+function extractProfileMeta(html: string) {
+  const raw = html.match(/<div[^>]+class=["'][^"']*profile-meta[^"']*["'][^>]*>([\s\S]*?)<\/div>/i)?.[1] ?? "";
+  return decodeHtml(raw.replace(/<i[^>]*>[\s\S]*?<\/i>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")) || null;
 }
 
 export function parseWallifyProfile(html: string, profileId: number): WallifyProfile | null {
@@ -49,14 +67,26 @@ export function parseWallifyProfile(html: string, profileId: number): WallifyPro
 
   if (!nickname) return null;
 
+  const badge = html.match(/profile-badge[\s\S]*?profile-badge-level[^>]*>\s*Lv\.?\s*(\d+)\s*<\/[^>]+>\s*([^<]+)/i);
+  const experience = html.match(/profile-exp-text[^>]*>[\s\S]*?(\d+)\s*经验(?:\s*\/\s*(\d+))?/i);
+  const joinedAt = html.match(/profile-join[^>]*>[\s\S]*?加入于\s*([^<]+)/i)?.[1]?.trim() || null;
+
   return {
     profileId,
     nickname,
     avatarUrl: `${WALLIFY_ORIGIN}/UserAvatar/${profileId}/avatar.jpg`,
     profileUrl: `${WALLIFY_ORIGIN}/pages/profile.php?id=${profileId}`,
     signature: extractSignature(html),
-    uploadCount: extractStatistic(html, "上传"),
-    followingCount: extractStatistic(html, "关注"),
+    level: badge?.[1] ? Number(badge[1]) : null,
+    levelTitle: badge?.[2]?.trim() || null,
+    experience: experience?.[1] ? Number(experience[1]) : null,
+    experienceToNext: experience?.[2] ? Number(experience[2]) : null,
+    uploadCount: extractProfileStatistic(html, "上传"),
+    followingCount: extractProfileStatistic(html, "关注"),
+    followerCount: extractProfileStatistic(html, "粉丝"),
+    likeCount: extractProfileStatistic(html, "获赞"),
+    gender: extractProfileMeta(html),
+    joinedAt,
   };
 }
 

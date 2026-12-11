@@ -8,8 +8,16 @@ export type LinkedWallifyProfile = {
   avatarRevision?: number;
   profileUrl: string;
   signature: string | null;
+  level: number | null;
+  levelTitle: string | null;
+  experience: number | null;
+  experienceToNext: number | null;
   uploadCount: number | null;
   followingCount: number | null;
+  followerCount: number | null;
+  likeCount: number | null;
+  gender: string | null;
+  joinedAt: string | null;
 };
 
 const LINKED_PROFILE_KEY = "wallify.linked-public-profile";

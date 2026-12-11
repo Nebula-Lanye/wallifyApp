@@ -12,8 +12,16 @@ describe("Wallify public profile parser", () => {
       avatarUrl: "https://wallify.lkr2312.top/UserAvatar/2/avatar.jpg",
       profileUrl: "https://wallify.lkr2312.top/pages/profile.php?id=2",
       signature: "永远相信美好的事情即将发生",
+      level: null,
+      levelTitle: null,
+      experience: null,
+      experienceToNext: null,
       uploadCount: 6,
       followingCount: 1,
+      followerCount: null,
+      likeCount: null,
+      gender: null,
+      joinedAt: null,
     });
   });
 

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
-import { fetchCategoryWallpapers, fetchLatestWallpapers, fetchRandomWallpaper, fetchWallpaper, fetchWallpaperImageMetadata, fetchWallifyTerms, getSessionProfile, getWallifyAccountSettings, signInWallify, signOutWallify, updateWallifyAvatar, updateWallifyProfile, uploadWallpaper } from "./wallify-client";
+import { fetchCategoryWallpapers, fetchLatestWallpapers, fetchRandomWallpaper, fetchWallpaper, fetchWallpaperImageMetadata, fetchWallifyAbout, fetchWallifyPrivacy, fetchWallifyTerms, getSessionProfile, getWallifyAccountSettings, signInWallify, signOutWallify, updateWallifyAvatar, updateWallifyProfile, uploadWallpaper } from "./wallify-client";
 import { fetchWallifyProfile } from "./wallify-profile";
 
 export const appRouter = router({
@@ -67,6 +67,8 @@ export const appRouter = router({
       }))
       .mutation(({ input }) => updateWallifyAvatar(input)),
     terms: publicProcedure.query(() => fetchWallifyTerms()),
+    about: publicProcedure.query(() => fetchWallifyAbout()),
+    privacy: publicProcedure.query(() => fetchWallifyPrivacy()),
     logout: publicProcedure
       .input(z.object({ sessionId: z.string().uuid() }))
       .mutation(({ input }) => signOutWallify(input.sessionId)),

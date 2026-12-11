@@ -244,12 +244,28 @@ export async function updateWallifyAvatar(input: {
   return profile;
 }
 
-export async function fetchWallifyTerms() {
-  const response = await originFetch("/pages/terms.php");
-  if (!response.ok) throw new Error("暂时无法读取用户协议");
+async function fetchWallifyDocument(path: string, title: string, unavailableMessage: string, emptyMessage: string) {
+  const response = await originFetch(path);
+  if (!response.ok) throw new Error(unavailableMessage);
   const sections = parseWallifyTerms(response.body);
-  if (!sections.length) throw new Error("用户协议内容暂不可用");
-  return { title: "使用条款", sections };
+  if (!sections.length) throw new Error(emptyMessage);
+  return { title, sections };
+}
+
+export function parseWallifyDocument(html: string) {
+  return parseWallifyTerms(html);
+}
+
+export async function fetchWallifyTerms() {
+  return fetchWallifyDocument("/pages/terms.php", "使用条款", "暂时无法读取用户协议", "用户协议内容暂不可用");
+}
+
+export async function fetchWallifyAbout() {
+  return fetchWallifyDocument("/pages/about.php", "关于 Wallify", "暂时无法读取关于 Wallify", "关于 Wallify 内容暂不可用");
+}
+
+export async function fetchWallifyPrivacy() {
+  return fetchWallifyDocument("/pages/privacy.php", "隐私政策", "暂时无法读取隐私政策", "隐私政策内容暂不可用");
 }
 
 export type WallifyWallpaper = {

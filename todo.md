@@ -120,3 +120,10 @@
 - [x] 仅在 main 分支提交并推送地址变更
 - [x] 删除远程 beta 分支及本地 beta 工作副本
 - [x] 验证 main 构建、测试和分支状态
+
+
+- [x] 同步官网个人主页等级、经验、粉丝、获赞、性别和加入时间字段
+- [x] 新增原生关于 Wallify、隐私政策和官方 QQ 群页面
+- [x] 在设置页增加官网信息入口并支持复制 QQ 群号
+- [x] 将版本递增至 v1.7.555，Android versionCode 6、iOS buildNumber 555
+- [ ] 待用户确认后手动触发 GitHub Actions Android APK 构建
