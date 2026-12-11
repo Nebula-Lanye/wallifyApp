@@ -73,6 +73,6 @@ function UploadTabButton() {
 
 const styles = StyleSheet.create({
   uploadTab: { flex: 1, alignItems: "center", justifyContent: "flex-start", paddingTop: 0 },
-  uploadCircle: { alignItems: "center", justifyContent: "center", width: 52, height: 52, marginTop: -21, borderWidth: 4, borderColor: "#0B0B12", borderRadius: 26, backgroundColor: "#0D6EFD" },
-  uploadLabel: { marginTop: 2, color: "#DAD9E5", fontSize: 11, fontWeight: "700" },
+  uploadCircle: { alignItems: "center", justifyContent: "center", width: 52, height: 52, marginTop: -21, borderWidth: 4, borderColor: "#0A1420", borderRadius: 26, backgroundColor: "#3E9BBF" },
+  uploadLabel: { marginTop: 2, color: "#CCEEF8", fontSize: 11, fontWeight: "700" },
 });

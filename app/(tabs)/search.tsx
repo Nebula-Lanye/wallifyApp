@@ -25,7 +25,7 @@ export default function SearchScreen() {
         <Text style={styles.subtitle}>按角色、标题或游戏分类查找公开壁纸。</Text>
       </View>
       <View style={styles.searchBox}>
-        <IconSymbol name="magnifyingglass" size={20} color="#A6A5B5" />
+        <IconSymbol name="magnifyingglass" size={20} color="#B8CAD3" />
         <TextInput
           accessibilityLabel="搜索壁纸"
           autoCorrect={false}
@@ -33,13 +33,13 @@ export default function SearchScreen() {
           value={query}
           onChangeText={setQuery}
           placeholder="例如：遐蝶、原神"
-          placeholderTextColor="#727181"
+          placeholderTextColor="#6D8795"
           returnKeyType="search"
           style={styles.input}
         />
         {query ? (
           <Pressable onPress={() => setQuery("")} style={({ pressed }) => [styles.clearButton, pressed && styles.clearPressed]} accessibilityLabel="清除搜索">
-            <IconSymbol name="xmark.circle.fill" size={19} color="#A6A5B5" />
+            <IconSymbol name="xmark.circle.fill" size={19} color="#B8CAD3" />
           </Pressable>
         ) : null}
       </View>
@@ -56,7 +56,7 @@ export default function SearchScreen() {
         />
       ) : (
         <View style={styles.tip}>
-          <IconSymbol name="sparkles" size={19} color="#A777FF" />
+          <IconSymbol name="sparkles" size={19} color="#F86820" />
           <Text style={styles.tipText}>试试搜索“原神”、“星穹铁道”或角色名称。</Text>
         </View>
       )}
@@ -66,15 +66,15 @@ export default function SearchScreen() {
 
 const styles = StyleSheet.create({
   header: { paddingHorizontal: 16, paddingTop: 13, paddingBottom: 18 },
-  title: { color: "#F6F6FB", fontSize: 29, lineHeight: 37, fontWeight: "800" },
-  subtitle: { marginTop: 6, color: "#A6A5B5", fontSize: 13, lineHeight: 19 },
-  searchBox: { flexDirection: "row", alignItems: "center", minHeight: 51, marginHorizontal: 16, borderRadius: 15, backgroundColor: "#171722", paddingHorizontal: 15 },
-  input: { flex: 1, marginLeft: 10, color: "#F6F6FB", fontSize: 15, lineHeight: 22, paddingVertical: 12 },
+  title: { color: "#FDF6EC", fontSize: 29, lineHeight: 37, fontWeight: "800" },
+  subtitle: { marginTop: 6, color: "#B8CAD3", fontSize: 13, lineHeight: 19 },
+  searchBox: { flexDirection: "row", alignItems: "center", minHeight: 51, marginHorizontal: 16, borderRadius: 8, backgroundColor: "#12263A", paddingHorizontal: 15 },
+  input: { flex: 1, marginLeft: 10, color: "#FDF6EC", fontSize: 15, lineHeight: 22, paddingVertical: 12 },
   clearButton: { padding: 5 },
   clearPressed: { opacity: 0.5 },
   list: { paddingHorizontal: 16, paddingBottom: 30 },
   row: { gap: 12, marginBottom: 12 },
-  resultLabel: { marginTop: 21, marginBottom: 12, color: "#A6A5B5", fontSize: 13, lineHeight: 18 },
-  tip: { flexDirection: "row", alignItems: "center", gap: 10, margin: 16, borderRadius: 15, backgroundColor: "#171722", padding: 15 },
-  tipText: { flex: 1, color: "#DAD9E5", fontSize: 13, lineHeight: 19 },
+  resultLabel: { marginTop: 21, marginBottom: 12, color: "#B8CAD3", fontSize: 13, lineHeight: 18 },
+  tip: { flexDirection: "row", alignItems: "center", gap: 10, margin: 16, borderRadius: 8, backgroundColor: "#12263A", padding: 15 },
+  tipText: { flex: 1, color: "#CCEEF8", fontSize: 13, lineHeight: 19 },
 });

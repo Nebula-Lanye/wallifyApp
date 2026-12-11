@@ -70,8 +70,8 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 236,
     overflow: "hidden",
-    borderRadius: 18,
-    backgroundColor: "#171722",
+    borderRadius: 8,
+    backgroundColor: "#12263A",
   },
   image: { width: "100%", height: "100%", position: "absolute" },
   overlay: {
@@ -87,10 +87,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     color: "#FFFFFF",
-    backgroundColor: "#785AFB",
+    backgroundColor: "#F86820",
     fontSize: 11,
     fontWeight: "700",
   },
   title: { color: "#FFFFFF", fontSize: 15, fontWeight: "800", lineHeight: 20 },
-  category: { marginTop: 3, color: "#E5E3F2", fontSize: 12, lineHeight: 17 },
+  category: { marginTop: 3, color: "#CCEEF8", fontSize: 12, lineHeight: 17 },
 });
