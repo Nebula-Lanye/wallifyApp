@@ -65,7 +65,7 @@ function UploadTabButton() {
       accessibilityRole="button"
       accessibilityLabel="上传壁纸"
     >
-      <View style={styles.uploadCircle}><IconSymbol size={27} name="plus" color="#FFFFFF" weight="bold" /></View>
+      <View style={styles.uploadCircle}><IconSymbol size={27} name="plus" color="#123047" weight="bold" /></View>
       <Text style={styles.uploadLabel}>上传</Text>
     </AnimatedPressable>
   );
@@ -73,6 +73,6 @@ function UploadTabButton() {
 
 const styles = StyleSheet.create({
   uploadTab: { flex: 1, alignItems: "center", justifyContent: "flex-start", paddingTop: 0 },
-  uploadCircle: { alignItems: "center", justifyContent: "center", width: 52, height: 52, marginTop: -21, borderWidth: 4, borderColor: "#0A1420", borderRadius: 26, backgroundColor: "#3E9BBF" },
-  uploadLabel: { marginTop: 2, color: "#CCEEF8", fontSize: 11, fontWeight: "700" },
+  uploadCircle: { alignItems: "center", justifyContent: "center", width: 52, height: 52, marginTop: -21, borderWidth: 4, borderColor: "#F0F8FC", borderRadius: 26, backgroundColor: "#3E9BBF" },
+  uploadLabel: { marginTop: 2, color: "#2C6E8A", fontSize: 11, fontWeight: "700" },
 });

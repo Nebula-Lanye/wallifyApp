@@ -116,7 +116,7 @@ export default function RootLayout() {
             <Stack.Screen name="terms" options={{ presentation: "card" }} />
             <Stack.Screen name="oauth/callback" />
           </Stack>
-          <StatusBar style="light" />
+          <StatusBar style="dark" />
         </QueryClientProvider>
       </trpc.Provider>
     </GestureHandlerRootView>
@@ -170,6 +170,6 @@ function LaunchOverlay({ onFinish }: { onFinish: () => void }) {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  launchOverlay: { ...StyleSheet.absoluteFillObject, zIndex: 100, backgroundColor: "#0A1420", pointerEvents: "none" },
+  launchOverlay: { ...StyleSheet.absoluteFillObject, zIndex: 100, backgroundColor: "#F0F8FC", pointerEvents: "none" },
   launchLogo: { position: "absolute", top: "62%", alignSelf: "center", width: "54%", aspectRatio: 1497 / 510 },
 });

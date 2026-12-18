@@ -39,12 +39,12 @@ export default function CategoryScreen() {
         numColumns={2}
         columnWrapperStyle={styles.row}
         contentContainerStyle={styles.content}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refreshCategory()} tintColor="#7EC8E3" colors={["#7EC8E3"]} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refreshCategory()} tintColor="#2C6E8A" colors={["#2C6E8A"]} />}
         renderItem={({ item, index }) => <WallpaperCard wallpaper={item} index={index} />}
         ListHeaderComponent={
           <View style={styles.header}>
             <Pressable onPress={() => router.back()} style={({ pressed }) => [styles.backButton, pressed && styles.backPressed]} accessibilityLabel="返回">
-              <IconSymbol name="chevron.left" size={22} color="#FDF6EC" />
+              <IconSymbol name="chevron.left" size={22} color="#123047" />
             </Pressable>
             <View style={styles.headingArea}>
               <Text style={styles.title}>{title}</Text>
@@ -52,7 +52,7 @@ export default function CategoryScreen() {
             </View>
           </View>
         }
-        ListEmptyComponent={liveCategory.isLoading ? <View style={styles.loading}><ActivityIndicator color="#7EC8E3" /><Text style={styles.loadingText}>正在同步分类壁纸…</Text></View> : liveCategory.isError ? <WallifyServiceErrorState error={liveCategory.error} onRetry={() => void refreshCategory()} /> : <EmptyState title="该分类暂时没有壁纸" description="请下拉刷新后再试。" />}
+        ListEmptyComponent={liveCategory.isLoading ? <View style={styles.loading}><ActivityIndicator color="#2C6E8A" /><Text style={styles.loadingText}>正在同步分类壁纸…</Text></View> : liveCategory.isError ? <WallifyServiceErrorState error={liveCategory.error} onRetry={() => void refreshCategory()} /> : <EmptyState title="该分类暂时没有壁纸" description="请下拉刷新后再试。" />}
         ListFooterComponent={liveCategory.isError && items.length > 0 ? <WallifyServiceErrorState error={liveCategory.error} onRetry={() => void refreshCategory()} compact /> : null}
       />
     </ScreenContainer>
@@ -63,11 +63,11 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: 16, paddingBottom: 30, flexGrow: 1 },
   row: { gap: 12, marginBottom: 12 },
   header: { paddingTop: 13, paddingBottom: 20 },
-  backButton: { alignItems: "center", justifyContent: "center", width: 42, height: 42, marginBottom: 12, borderRadius: 21, backgroundColor: "#12263A" },
+  backButton: { alignItems: "center", justifyContent: "center", width: 42, height: 42, marginBottom: 12, borderRadius: 21, backgroundColor: "#FFFFFF" },
   backPressed: { opacity: 0.6 },
   headingArea: { paddingRight: 12 },
-  title: { color: "#FDF6EC", fontSize: 29, lineHeight: 37, fontWeight: "800" },
-  subtitle: { marginTop: 6, color: "#B8CAD3", fontSize: 13, lineHeight: 19 },
+  title: { color: "#123047", fontSize: 29, lineHeight: 37, fontWeight: "800" },
+  subtitle: { marginTop: 6, color: "#567080", fontSize: 13, lineHeight: 19 },
   loading: { alignItems: "center", gap: 8, paddingTop: 80 },
-  loadingText: { color: "#B8CAD3", fontSize: 13 },
+  loadingText: { color: "#567080", fontSize: 13 },
 });

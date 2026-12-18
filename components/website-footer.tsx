@@ -28,7 +28,7 @@ export function WebsiteFooter() {
         </View>
       </View>
       <View style={styles.socialRow}>
-        <Pressable onPress={() => router.push("/qq-group" as never)} style={({ pressed }) => [styles.social, pressed && styles.pressed]}><IconSymbol name="person.crop.circle.fill" size={18} color="#FDF6EC" /><Text style={styles.socialText}>QQ群</Text></Pressable>
+        <Pressable onPress={() => router.push("/qq-group" as never)} style={({ pressed }) => [styles.social, pressed && styles.pressed]}><IconSymbol name="person.crop.circle.fill" size={18} color="#123047" /><Text style={styles.socialText}>QQ群</Text></Pressable>
         <Pressable onPress={() => void Linking.openURL("https://space.bilibili.com/1014853367")} style={({ pressed }) => [styles.social, pressed && styles.pressed]}><Text style={styles.socialText}>B站主页</Text></Pressable>
       </View>
       <View style={styles.bottom}><Text style={styles.copyright}>© Wallify壁纸站</Text><Text style={styles.icp}>萌ICP备20260811号</Text></View>
@@ -39,17 +39,17 @@ export function WebsiteFooter() {
 const styles = StyleSheet.create({
   footer: { marginTop: 30, paddingTop: 24, paddingBottom: 18, borderTopWidth: 1, borderTopColor: "rgba(126,200,227,0.2)" },
   brandBlock: { paddingBottom: 20 },
-  brand: { color: "#FDF6EC", fontSize: 17, fontWeight: "800", letterSpacing: 0.3 },
-  description: { marginTop: 5, color: "#B8CAD3", fontSize: 12, lineHeight: 18 },
+  brand: { color: "#123047", fontSize: 17, fontWeight: "800", letterSpacing: 0.3 },
+  description: { marginTop: 5, color: "#567080", fontSize: 12, lineHeight: 18 },
   columns: { flexDirection: "row", gap: 38 },
   column: { flex: 1, gap: 8 },
-  heading: { marginBottom: 2, color: "#FDF6EC", fontSize: 13, fontWeight: "800" },
-  link: { color: "#B8CAD3", fontSize: 12, lineHeight: 18 },
+  heading: { marginBottom: 2, color: "#123047", fontSize: 13, fontWeight: "800" },
+  link: { color: "#567080", fontSize: 12, lineHeight: 18 },
   socialRow: { flexDirection: "row", gap: 10, marginTop: 22 },
-  social: { flexDirection: "row", alignItems: "center", gap: 7, minHeight: 36, borderRadius: 8, backgroundColor: "#12263A", paddingHorizontal: 12 },
-  socialText: { color: "#FDF6EC", fontSize: 12, fontWeight: "700" },
+  social: { flexDirection: "row", alignItems: "center", gap: 7, minHeight: 36, borderRadius: 8, backgroundColor: "#FFFFFF", paddingHorizontal: 12 },
+  socialText: { color: "#123047", fontSize: 12, fontWeight: "700" },
   pressed: { opacity: 0.7 },
-  bottom: { flexDirection: "row", justifyContent: "space-between", marginTop: 22, paddingTop: 14, borderTopWidth: 1, borderTopColor: "#1A3450" },
-  copyright: { color: "#6D8795", fontSize: 11 },
-  icp: { color: "#6D8795", fontSize: 11 },
+  bottom: { flexDirection: "row", justifyContent: "space-between", marginTop: 22, paddingTop: 14, borderTopWidth: 1, borderTopColor: "#E8F4FA" },
+  copyright: { color: "#7891A0", fontSize: 11 },
+  icp: { color: "#7891A0", fontSize: 11 },
 });

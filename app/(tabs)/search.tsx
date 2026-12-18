@@ -25,7 +25,7 @@ export default function SearchScreen() {
         <Text style={styles.subtitle}>按角色、标题或游戏分类查找公开壁纸。</Text>
       </View>
       <View style={styles.searchBox}>
-        <IconSymbol name="magnifyingglass" size={20} color="#B8CAD3" />
+        <IconSymbol name="magnifyingglass" size={20} color="#567080" />
         <TextInput
           accessibilityLabel="搜索壁纸"
           autoCorrect={false}
@@ -33,13 +33,13 @@ export default function SearchScreen() {
           value={query}
           onChangeText={setQuery}
           placeholder="例如：遐蝶、原神"
-          placeholderTextColor="#6D8795"
+          placeholderTextColor="#7891A0"
           returnKeyType="search"
           style={styles.input}
         />
         {query ? (
           <Pressable onPress={() => setQuery("")} style={({ pressed }) => [styles.clearButton, pressed && styles.clearPressed]} accessibilityLabel="清除搜索">
-            <IconSymbol name="xmark.circle.fill" size={19} color="#B8CAD3" />
+            <IconSymbol name="xmark.circle.fill" size={19} color="#567080" />
           </Pressable>
         ) : null}
       </View>
@@ -66,15 +66,15 @@ export default function SearchScreen() {
 
 const styles = StyleSheet.create({
   header: { paddingHorizontal: 16, paddingTop: 13, paddingBottom: 18 },
-  title: { color: "#FDF6EC", fontSize: 29, lineHeight: 37, fontWeight: "800" },
-  subtitle: { marginTop: 6, color: "#B8CAD3", fontSize: 13, lineHeight: 19 },
-  searchBox: { flexDirection: "row", alignItems: "center", minHeight: 51, marginHorizontal: 16, borderRadius: 8, backgroundColor: "#12263A", paddingHorizontal: 15 },
-  input: { flex: 1, marginLeft: 10, color: "#FDF6EC", fontSize: 15, lineHeight: 22, paddingVertical: 12 },
+  title: { color: "#123047", fontSize: 29, lineHeight: 37, fontWeight: "800" },
+  subtitle: { marginTop: 6, color: "#567080", fontSize: 13, lineHeight: 19 },
+  searchBox: { flexDirection: "row", alignItems: "center", minHeight: 51, marginHorizontal: 16, borderRadius: 8, backgroundColor: "#FFFFFF", paddingHorizontal: 15 },
+  input: { flex: 1, marginLeft: 10, color: "#123047", fontSize: 15, lineHeight: 22, paddingVertical: 12 },
   clearButton: { padding: 5 },
   clearPressed: { opacity: 0.5 },
   list: { paddingHorizontal: 16, paddingBottom: 30 },
   row: { gap: 12, marginBottom: 12 },
-  resultLabel: { marginTop: 21, marginBottom: 12, color: "#B8CAD3", fontSize: 13, lineHeight: 18 },
-  tip: { flexDirection: "row", alignItems: "center", gap: 10, margin: 16, borderRadius: 8, backgroundColor: "#12263A", padding: 15 },
-  tipText: { flex: 1, color: "#CCEEF8", fontSize: 13, lineHeight: 19 },
+  resultLabel: { marginTop: 21, marginBottom: 12, color: "#567080", fontSize: 13, lineHeight: 18 },
+  tip: { flexDirection: "row", alignItems: "center", gap: 10, margin: 16, borderRadius: 8, backgroundColor: "#FFFFFF", padding: 15 },
+  tipText: { flex: 1, color: "#2C6E8A", fontSize: 13, lineHeight: 19 },
 });

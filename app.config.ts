@@ -41,7 +41,7 @@ const env = {
 const config: ExpoConfig = {
   name: env.appName,
   slug: env.appSlug,
-  version: "1.7.805",
+  version: "1.7.855",
   orientation: "portrait",
   icon: "./assets/images/icon.png",
   scheme: env.scheme,
@@ -50,19 +50,19 @@ const config: ExpoConfig = {
   ios: {
     supportsTablet: true,
     bundleIdentifier: env.iosBundleId,
-    buildNumber: "805",
+    buildNumber: "855",
     "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
   },
   android: {
     adaptiveIcon: {
-      backgroundColor: "#0A1420",
+      backgroundColor: "#F0F8FC",
       foregroundImage: "./assets/images/android-icon-foreground.png",
     },
     edgeToEdgeEnabled: true,
     predictiveBackGestureEnabled: false,
-    versionCode: 9,
+    versionCode: 10,
     package: env.androidPackage,
     permissions: ["POST_NOTIFICATIONS"],
     intentFilters: [
@@ -106,9 +106,9 @@ const config: ExpoConfig = {
         image: "./assets/images/android-icon-foreground.png",
         imageWidth: 176,
         resizeMode: "contain",
-        backgroundColor: "#0A1420",
+        backgroundColor: "#F0F8FC",
         dark: {
-          backgroundColor: "#0A1420",
+          backgroundColor: "#F0F8FC",
         },
       },
     ],

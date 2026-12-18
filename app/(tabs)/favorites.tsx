@@ -34,7 +34,7 @@ export default function FavoritesScreen() {
 const styles = StyleSheet.create({
   content: { paddingHorizontal: 16, paddingBottom: 30, flexGrow: 1 },
   header: { paddingTop: 13, paddingBottom: 20 },
-  title: { color: "#FDF6EC", fontSize: 29, lineHeight: 37, fontWeight: "800" },
-  subtitle: { marginTop: 6, color: "#B8CAD3", fontSize: 13, lineHeight: 19 },
+  title: { color: "#123047", fontSize: 29, lineHeight: 37, fontWeight: "800" },
+  subtitle: { marginTop: 6, color: "#567080", fontSize: 13, lineHeight: 19 },
   row: { gap: 12, marginBottom: 12 },
 });
